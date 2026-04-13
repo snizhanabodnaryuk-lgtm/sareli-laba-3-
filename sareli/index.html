@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sweet Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- НАВІГАЦІЯ -->
+    <header>
+        <div class="logo">
+            <img src="img/logo.png" alt="Logo">
+        </div>
+    
+        <!-- Пошук по центру -->
+        <div class="header-center">
+            <input type="text" id="search" placeholder="Пошук...">
+        </div>
+    
+        <div class="header-right">
+            <a href="https://www.instagram.com/sara_apetroaye?igsh=MWM1Nnk3dWFxYjFneg==" target="_blank" class="social-link">Instagram</a>
+            <a href="tel:+380 99 260 99 61" class="social-link">+380 99 260 99 61</a>
+            <button onclick="openAuth()">Увійти</button>
+            <button onclick="toggleCart()">🛒</button>
+        </div>
+    </header>
+
+    <!-- КАРУСЕЛЬ -->
+    <section class="carousel">
+        <div class="slides" id="slides"></div>
+    </section>
+
+    <!-- НОВИНИ -->
+    <section class="news">
+        <h2>Новини</h2>
+        <div id="newsList"></div>
+    </section>
+
+    <!-- ФІЛЬТРИ -->
+    <section class="filters">
+        <button onclick="filterProducts('all')">Усі</button>
+        <button onclick="filterProducts('cake')">Торти</button>
+        <button onclick="filterProducts('cheesecake-bars')">Чізкейки-барси</button>
+        <button onclick="filterProducts('cheesecake')">Чізкейки</button>
+        <button onclick="filterProducts('other')">Інше</button>
+
+        <select onchange="sortProducts(this.value)">
+            <option value="">Сортувати</option>
+            <option value="name">За назвою</option>
+            <option value="price">За ціною</option>
+        </select>
+    </section>
+
+    <!-- ТОВАРИ -->
+    <section class="products" id="products"></section>
+   
+    <section class="charts">
+        <h2>Статистика популярності товарів</h2>
+    
+        <div class="chart-controls">
+            <label>Тип діаграми:</label>
+            <select onchange="showChart(this.value)" id="chartType">
+                <option value="pie">Кругова діаграма</option>
+                <option value="bar">Стовпчикова діаграма</option>
+                <option value="line">Лінійний графік</option>
+            </select>
+        </div>
+    
+        <div class="chart-wrapper">
+            <canvas id="chartCanvas"></canvas>
+        </div>
+    </section>
+   
+    <!-- КОШИК -->
+    <div id="cart" class="cart"></div>
+
+    <!-- МОДАЛКА АВТОРИЗАЦІЇ -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span onclick="closeAuth()" class="close-btn">✖</span>
+            <h3>Авторизація</h3>
+            <input placeholder="Email">
+            <input placeholder="Пароль" type="password">
+            <button>Увійти</button>
+        </div>
+    </div>
+
+    <!-- ПІДПИСКА -->
+    <div id="subscribe" class="subscribe hidden">
+        <p>Підписатись на новини?</p>
+        <button onclick="acceptSub()">Так</button>
+        <button onclick="declineSub()">Ні</button>
+    </div>
+
+    <!-- РЕКЛАМА -->
+    <div id="adModal" class="modal">
+        <div class="modal-content">
+            <h3>🔥 Знижка 20%</h3>
+            <img src="img/sale.jpg" alt="sale" class="ad-img">
+            <p>На всі торти!</p>
+            <button id="closeAd" disabled>Закрити (5)</button>
+        </div>
+    </div>
+
+    <!-- КНОПКА ВГОРУ -->
+    <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
